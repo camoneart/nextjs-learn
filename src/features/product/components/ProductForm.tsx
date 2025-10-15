@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { searchProducts } from "../action/searchProducts";
 
-export default function Form() {
+export default function ProductForm() {
   const [products, action] = useActionState(searchProducts, []);
 
   return (
@@ -11,7 +11,12 @@ export default function Form() {
       <form action={action}>
         <label htmlFor="query">
           Search Product:&nbsp;
-          <input type="text" id="query" name="query" />
+          <input
+            className="border border-gray-300 rounded-md p-2"
+            type="text"
+            id="query"
+            name="query"
+          />
         </label>
         <button type="submit">Submit</button>
       </form>
